@@ -1,0 +1,108 @@
+/* =========================
+   Tailwind Base, Components, Utilities
+========================= */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =========================
+   Global Base Styles
+========================= */
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900 antialiased font-sans min-h-screen;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-gray-900;
+  }
+
+  a {
+    @apply text-primary-600 hover:text-primary-700 transition-colors duration-200;
+  }
+
+  button {
+    @apply cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+
+  input, textarea, select {
+    @apply outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent;
+  }
+}
+
+/* =========================
+   Component Styles
+========================= */
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-secondary-200 hover:bg-secondary-300 text-secondary-800 font-medium py-2 px-4 rounded-lg transition-colors duration-200;
+  }
+
+  .btn-small {
+    @apply text-sm py-1 px-3 rounded-md;
+  }
+
+  .btn-large {
+    @apply text-lg py-3 px-6 rounded-xl;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-white rounded-xl shadow-md p-4 sm:p-6 md:p-8 border border-gray-200 transition-transform duration-200 hover:scale-[1.01];
+  }
+
+  /* Input Fields */
+  .input-field {
+    @apply w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-colors duration-200;
+  }
+
+  /* Responsive container */
+  .container {
+    @apply mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Small badges / tags */
+  .badge {
+    @apply inline-block px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800;
+  }
+
+  /* Loading / status indicator */
+  .status-dot {
+    @apply w-2 h-2 rounded-full animate-pulse;
+  }
+
+  /* Dashboard table / list items */
+  .list-item {
+    @apply flex items-center justify-between p-4 bg-white rounded-lg shadow-sm border border-gray-200 mb-2 transition-colors duration-200 hover:bg-gray-50;
+  }
+}
+
+/* =========================
+   Utility Enhancements
+========================= */
+@layer utilities {
+  /* Smooth scroll */
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+
+  /* Text truncation */
+  .truncate-ellipsis {
+    @apply truncate;
+  }
+
+  /* Center flex container */
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+
+  /* Shadow hover effect */
+  .hover-shadow {
+    @apply transition-shadow duration-200 hover:shadow-lg;
+  }
+}
