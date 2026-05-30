@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlockAuth | Web3 Ownership Dashboard</title>
+    
+    <!-- Favicon (fixes 404 error) -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔐</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Import Map (Fixed) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh/react@19.2.3",
+          "react-dom": "https://esm.sh/react-dom@19.2.3",
+          "react/jsx-runtime": "https://esm.sh/react@19.2.3/jsx-runtime",
+          "react-router-dom": "https://esm.sh/react-router-dom@7.12.0",
+          "lucide-react": "https://esm.sh/lucide-react@0.562.0"
+        }
+      }
+    </script>
+    
+    <!-- Theme Initialization — runs before paint to avoid flash -->
+    <script>
+      (function() {
+        try {
+          var theme = localStorage.getItem('blockauth-theme') || 'dark';
+          var root = document.documentElement;
+          root.setAttribute('data-theme', theme);
+          root.classList.add(theme);
+          root.style.colorScheme = theme;
+          if (theme === 'light') root.classList.remove('dark');
+        } catch(e) {}
+      })();
+    </script>
+    
+    <!-- Base Styles — Theme-aware -->
+    <style>
+      body {
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.35s ease, color 0.35s ease;
+      }
+      [data-theme="dark"] body {
+        background-color: #020617;
+        color: #f8fafc;
+      }
+      [data-theme="light"] body {
+        background-color: #f1f5f9;
+        color: #0f172a;
+      }
+      /* Scrollbar — theme-aware */
+      [data-theme="dark"] ::-webkit-scrollbar-track { background: #0f172a; }
+      [data-theme="dark"] ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+      [data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #475569; }
+      [data-theme="light"] ::-webkit-scrollbar-track { background: #f1f5f9; }
+      [data-theme="light"] ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+      [data-theme="light"] ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+      ::-webkit-scrollbar { width: 8px; height: 8px; }
+    </style>
+    
+    <!-- Your Tailwind CSS -->
+    <link rel="stylesheet" href="/index.css">
+  </head>
+  
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
